@@ -117,7 +117,7 @@ dotnet Tests/bin/Release/net8.0/Checks.dll
 
 The checks cover the file reader, the Excel writer, formulas and translations, the planner (keys, lookups, fixed values, before/after comparison, kept IDs, attachments) and simulated parallel writes. Copy only `bin\Release\net48\DataverseMigrationStudio.dll` into XrmToolBox, or use `Deploy.ps1`.
 
-**Release.** `.\Pack.ps1` checks that the package version equals the assembly version, builds the plugin and the runner, runs the checks and writes the NuGet package and the runner zip to `artifacts\`. Pushing a tag such as `v1.2026.12.1` to GitHub does the same in GitHub Actions, publishes the package to nuget.org through Trusted Publishing (policy for `build.yml`, no API key) and creates a GitHub release.
+**Release.** `.\Pack.ps1` checks that the package version equals the assembly version, builds the plugin and the runner, runs the checks and writes the NuGet package and the runner zip to `artifacts\`. Pushing a tag such as `v1.2026.12.3` to GitHub does the same in GitHub Actions, publishes the package to nuget.org through Trusted Publishing (policy for `build.yml`, no API key) and creates a GitHub release.
 
 ## License
 

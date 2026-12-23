@@ -431,7 +431,7 @@ namespace MigrationStudio
             Control banner = null;
             if (lastPackage != null && File.Exists(lastPackage))
             {
-                var b = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, WrapContents = false, BackColor = Color.FromArgb(232, 245, 236), Padding = new Padding(10, 5, 6, 4) };
+                var b = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.FromArgb(232, 245, 236), Padding = new Padding(10, 5, 6, 4) };
                 b.Controls.Add(Lbl("Package saved: " + lastPackage, Good));
                 var openFolder = Btn("Open folder", () => ui.Open(Path.GetDirectoryName(lastPackage)));
                 var openPackage = Btn("Open package", () => Open(lastPackage), true);

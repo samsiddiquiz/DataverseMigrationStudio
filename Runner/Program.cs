@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading;
 using Microsoft.Xrm.Tooling.Connector;
 
-[assembly: System.Reflection.AssemblyVersion("1.2026.12.1")]
+[assembly: System.Reflection.AssemblyVersion("1.2026.12.3")]
 [assembly: System.Reflection.AssemblyTitle("Dataverse Migration Studio runner")]
 
 namespace MigrationStudio

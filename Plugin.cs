@@ -2,8 +2,8 @@ using System;
 using System.ComponentModel.Composition;
 using XrmToolBox.Extensibility;
 using XrmToolBox.Extensibility.Interfaces;
-[assembly: System.Reflection.AssemblyVersion("1.2026.12.1")]
-[assembly: System.Reflection.AssemblyFileVersion("1.2026.12.1")]
+[assembly: System.Reflection.AssemblyVersion("1.2026.12.3")]
+[assembly: System.Reflection.AssemblyFileVersion("1.2026.12.3")]
 [assembly: System.Reflection.AssemblyCompany("Muhammad Samiullah Siddiqui")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Muhammad Samiullah Siddiqui. MIT License.")]
 [assembly: System.Reflection.AssemblyProduct("Dataverse Migration Studio")]

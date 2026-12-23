@@ -129,7 +129,7 @@ namespace MigrationStudio
             var gridBox = Frame(grid);
             split.Controls.Add(gridBox, 0, 0);
             split.Controls.Add(sideBox, 1, 0);
-            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 38, WrapContents = false, Padding = new Padding(0, 0, 0, 4) };
+            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 38, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 0, 0, 4) };
             var combine = Btn("Add combined column…", () => AddCombined(source));
             Tip(combine, "Build a value from other columns, such as first and last name, or take part of a column.");
             tools.Controls.Add(combine);
@@ -499,7 +499,7 @@ namespace MigrationStudio
             bar.Controls.Add(report);
 
             // One toggle per outcome. The selected one filters the grid.
-            var filters = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, WrapContents = false, Padding = new Padding(0, 2, 0, 4) };
+            var filters = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 2, 0, 4) };
             var options = new List<Tuple<string, string, int, Color>>
             {
                 Tuple.Create("All", "All rows", rows.Count, Ink),
@@ -836,7 +836,7 @@ namespace MigrationStudio
             headline.Text = created + (created == 1 ? " record" : " records") + " created, " + updated + " updated, " + linked + (linked == 1 ? " link" : " links") + " set afterwards" +
                 (failed > 0 ? ".  " + failed + " did not go through." : ". Everything went through.");
 
-            var filters = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, WrapContents = false, Padding = new Padding(0, 2, 0, 4) };
+            var filters = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(0, 2, 0, 4) };
             var options = new[]
             {
                 Tuple.Create("All", "All", all.Length, Ink), Tuple.Create("Created", "Created", created, Good),

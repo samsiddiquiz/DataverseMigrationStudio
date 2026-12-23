@@ -14,7 +14,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Sign in first: gh auth login' }
 if (-not (Test-Path .git)) { git init -b main | Out-Null }
 git add -A
 git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { git commit -m "Dataverse Migration Studio 1.2026.12.1" | Out-Null }
+if ($LASTEXITCODE -ne 0) { git commit -m "Dataverse Migration Studio 1.2026.12.3" | Out-Null }
 
 $null = cmd /c "gh repo view $repo >nul 2>nul"
 if ($LASTEXITCODE -eq 0) {

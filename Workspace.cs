@@ -177,7 +177,8 @@ namespace MigrationStudio
 
         static FlowLayoutPanel Toolbar() => new FlowLayoutPanel
         {
-            Dock = DockStyle.Top, Height = 42, WrapContents = false, AutoScroll = false, Padding = new Padding(0, 4, 0, 4)
+            // Wraps onto a second line when the XrmToolBox window is narrow, so no button is cut off.
+            Dock = DockStyle.Top, Height = 42, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, AutoScroll = false, Padding = new Padding(0, 4, 0, 4)
         };
 
         static TextBox SearchBox(string cue, int width = 220)
@@ -758,7 +759,7 @@ namespace MigrationStudio
             head.Controls.Add(Lbl(data.Rows.Count.ToString("N0") + (data.Rows.Count == 1 ? " row" : " rows") + "  ·  " + data.Headers.Length + " columns", Muted));
             head.Controls.Add(Lbl(s.Table == "" ? "No table chosen yet" : "→  " + TableLabel(s.Table), s.Table == "" ? Caution : Muted));
 
-            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, WrapContents = false };
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
             var search = SearchBox("Filter rows", 240);
             var toggle = Btn(showRecords ? "Hide current records" : "Show current records", () =>
             {
@@ -807,10 +808,10 @@ namespace MigrationStudio
             var wanted = new RecordSet { Table = s.Table, Fields = fields };
             var caption = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = new Padding(0) };
             caption.Controls.Add(Lbl("Already in Dataverse", Ink, 0, true));
-            caption.Controls.Add(Lbl(records != null && records.Key == wanted.Key
+            var captionText = Lbl(records != null && records.Key == wanted.Key
                 ? (records.Error != null ? "Could not read records from " + s.Table : records.Rows.Count == 0 ? "No records in " + s.Table
                     : "First " + records.Rows.Count + " records in " + s.Table + (s.Columns.Any(c => c.Field != "") ? ", with the fields you mapped" : ", common fields until you map columns"))
-                : "Loading…", Muted));
+                : "Loading…", Muted);
             if (records != null && records.Key == wanted.Key)
             {
                 var refresh = Btn("Refresh", () => { records = null; recordsRequested = null; ShowPage(Pages.Files); });
@@ -819,7 +820,9 @@ namespace MigrationStudio
                 foreach (var b in new[] { refresh, full }) { b.MinimumSize = new Size(0, 24); b.Margin = new Padding(0, 3, 6, 0); }
                 caption.Controls.Add(refresh);
                 caption.Controls.Add(full);
+                Tip(captionText, captionText.Text);
             }
+            caption.Controls.Add(captionText);
             split.Controls.Add(caption, 0, 1);
             var current = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
             if (records != null && records.Key == wanted.Key && records.Error != null)

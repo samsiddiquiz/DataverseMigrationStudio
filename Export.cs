@@ -40,7 +40,7 @@ namespace MigrationStudio
             // Left: column list with search and tick boxes.
             var left = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 14, 0) };
             var count = Lbl("", Muted);
-            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, WrapContents = false };
+            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
             var search = SearchBox("Find a column", 150);
             search.Text = exportSearch;
             var grid = Grid("", "Column", "Logical name", "Type");
@@ -143,7 +143,7 @@ namespace MigrationStudio
 
         Control SavedBanner()
         {
-            var banner = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, WrapContents = false, BackColor = Color.FromArgb(232, 245, 236), Padding = new Padding(10, 5, 6, 4), Margin = new Padding(0, 0, 0, 8) };
+            var banner = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, WrapContents = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = Color.FromArgb(232, 245, 236), Padding = new Padding(10, 5, 6, 4), Margin = new Padding(0, 0, 0, 8) };
             var exists = File.Exists(lastExport);
             banner.Controls.Add(Lbl((exists ? "Saved " : "Not found: ") + lastExportRows.ToString("N0") + (lastExportRows == 1 ? " record to " : " records to ") + Path.GetFileName(lastExport), exists ? Good : Bad));
             var open = Btn("Open in Excel", () => ui.Open(lastExport)); open.Enabled = exists;
