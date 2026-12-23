@@ -1,0 +1,42 @@
+# Builds and tests every push. A tag such as v1.2026.12.1 also publishes the package to nuget.org
+# (needs the repository secret NUGET_API_KEY) and creates a GitHub release with the package and the runner.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build, test and pack
+        shell: pwsh
+        run: ./Pack.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: artifacts/*
+      - name: Publish to nuget.org
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if (-not $env:NUGET_API_KEY) { throw 'Add the NUGET_API_KEY repository secret first.' }
+          dotnet nuget push "artifacts/*.nupkg" --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true

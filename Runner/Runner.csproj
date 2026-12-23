@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<!-- Command-line runner for scheduled imports. Built separately from the plugin:
+     dotnet build Runner\Runner.csproj -c Release   (output: Runner\bin\Release\net48\DmsRunner.exe) -->
+<PropertyGroup>
+<OutputType>Exe</OutputType>
+<TargetFramework>net48</TargetFramework>
+<LangVersion>latest</LangVersion>
+<AssemblyName>DmsRunner</AssemblyName>
+<RootNamespace>MigrationStudio</RootNamespace>
+<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+</PropertyGroup>
+<ItemGroup>
+<Compile Include="..\Engine.cs;..\Model.cs;..\Dataverse.cs;..\Report.cs" />
+<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+<PackageReference Include="Microsoft.CrmSdk.XrmTooling.CoreAssembly" Version="9.1.*" />
+<Reference Include="System.IO.Compression"/><Reference Include="System.IO.Compression.FileSystem"/><Reference Include="System.Runtime.Serialization"/><Reference Include="System.ServiceModel"/>
+</ItemGroup>
+</Project>

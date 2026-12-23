@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net48</TargetFramework>
+<LangVersion>latest</LangVersion>
+<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+<AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+<Version>1.2026.12.1</Version>
+<NoWarn>$(NoWarn);1701</NoWarn>
+</PropertyGroup>
+<ItemGroup>
+<Compile Remove="Tests/**/*.cs"/>
+<Compile Remove="Runner/**/*.cs"/>
+<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+<PackageDownload Include="XrmToolBoxPackage" Version="[1.2025.10.74]" />
+<PackageDownload Include="MscrmTools.Xrm.Connection" Version="[1.2025.9.64]" />
+<PackageDownload Include="Microsoft.CrmSdk.CoreAssemblies" Version="[9.0.2.59]" />
+<PackageDownload Include="DockPanelSuite" Version="[3.0.6]" />
+<Reference Include="XrmToolBox.Extensibility"><HintPath>$(NuGetPackageRoot)/xrmtoolboxpackage/1.2025.10.74/lib/net48/XrmToolBox.Extensibility.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="McTools.Xrm.Connection"><HintPath>$(NuGetPackageRoot)/mscrmtools.xrm.connection/1.2025.9.64/lib/net48/McTools.Xrm.Connection.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Microsoft.Xrm.Sdk"><HintPath>$(NuGetPackageRoot)/microsoft.crmsdk.coreassemblies/9.0.2.59/lib/net462/Microsoft.Xrm.Sdk.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="WeifenLuo.WinFormsUI.Docking"><HintPath>$(NuGetPackageRoot)/dockpanelsuite/3.0.6/lib/net40/WeifenLuo.WinFormsUI.Docking.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="System.Windows.Forms"/><Reference Include="System.Drawing"/><Reference Include="System.IO.Compression"/><Reference Include="System.IO.Compression.FileSystem"/><Reference Include="System.ComponentModel.Composition"/><Reference Include="System.Runtime.Serialization"/><Reference Include="System.ServiceModel"/>
+</ItemGroup>
+</Project>

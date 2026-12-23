@@ -1,0 +1,12 @@
+<Project><Sources>
+<Source><Path>Accounts.xlsx</Path><Sheet>Accounts</Sheet><Table>account</Table><Mode>Upsert</Mode><Columns>
+<Column><Header>AccountCode</Header><Field>accountnumber</Field><Key>true</Key></Column>
+<Column><Header>ClientName</Header><Field>name</Field></Column>
+<Column><Header>ContactEmail</Header><Field>primarycontactid</Field><Target>contact</Target><Match>emailaddress1</Match></Column>
+</Columns></Source>
+<Source><Path>Contacts.xlsx</Path><Sheet>Contacts</Sheet><Table>contact</Table><Mode>Upsert</Mode><Columns>
+<Column><Header>Email</Header><Field>emailaddress1</Field><Key>true</Key></Column>
+<Column><Header>LastName</Header><Field>lastname</Field></Column>
+<Column><Header>AccountCode</Header><Field>parentcustomerid</Field><Target>account</Target><Match>accountnumber</Match><Later>true</Later></Column>
+</Columns></Source>
+</Sources></Project>

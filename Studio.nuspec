@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>SamSiddiqui.Xrm.DataverseMigrationStudio</id>
+    <!-- Must equal AssemblyVersion in Plugin.cs, or XrmToolBox always shows an update. Pack.ps1 checks this. -->
+    <version>1.2026.12.1</version>
+    <title>Dataverse Migration Studio</title>
+    <authors>Muhammad Samiullah Siddiqui</authors>
+    <owners>Muhammad Samiullah Siddiqui</owners>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/samsiddiquiz/DataverseMigrationStudio</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/Assets/icon-128.png</iconUrl>
+    <icon>Assets\icon-128.png</icon>
+    <readme>README.md</readme>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Import linked Excel and CSV files into Dataverse without duplicates. Browse and download any table, and copy data between environments.</summary>
+    <description>Import linked Excel and CSV files into Dataverse without creating duplicates. Check shows every create and update with old and new values before anything is written. Lookups between files are resolved in the right order, circular links are set afterwards, and rows that already match are skipped. Also: fixed values, combined and translated columns, choices and owners picked from Dataverse, alternate keys, manual edits, undo of the last run, Excel report, browse and download any table with its files, and an environment copy package that keeps record IDs.</description>
+    <releaseNotes>First public release. Check with old and new values, duplicate matching, lookup ordering, manual edits with choice and lookup pickers, undo, browse records with attached files (notes, file columns, email attachments, SharePoint documents), download any table, environment copy package, command-line runner for scheduled imports.</releaseNotes>
+    <copyright>Copyright (c) 2026 Muhammad Samiullah Siddiqui</copyright>
+    <tags>XrmToolBox Plugins Dataverse Dynamics365 DataMigration Import Excel CSV Duplicates</tags>
+    <dependencies>
+      <group targetFramework="net48">
+        <dependency id="XrmToolBox" version="1.2025.10.74" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="README.md" target="" />
+    <file src="Assets\icon-128.png" target="Assets" />
+    <file src="bin\Release\net48\DataverseMigrationStudio.dll" target="lib\net48\Plugins" />
+  </files>
+</package>
