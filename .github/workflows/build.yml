@@ -1,5 +1,5 @@
 # Builds and tests every push. A tag such as v1.2026.12.1 also publishes the package to nuget.org
-# (needs the repository secret NUGET_API_KEY) and creates a GitHub release with the package and the runner.
+# with Trusted Publishing (no API key stored anywhere) and creates a GitHub release with the package and the runner.
 name: Build
 
 on:
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build:
@@ -26,14 +27,16 @@ jobs:
         with:
           name: package
           path: artifacts/*
+      - name: NuGet login (short-lived key from the Trusted Publishing policy)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: samsiddiquiz
       - name: Publish to nuget.org
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          if (-not $env:NUGET_API_KEY) { throw 'Add the NUGET_API_KEY repository secret first.' }
-          dotnet nuget push "artifacts/*.nupkg" --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
       - name: GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
