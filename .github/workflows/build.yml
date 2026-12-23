@@ -36,7 +36,16 @@ jobs:
       - name: Publish to nuget.org
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
-        run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          # dotnet nuget push does not expand "artifacts/*.nupkg" on Windows, so the files are listed here.
+          $packages = Get-ChildItem artifacts -Filter *.nupkg
+          if (-not $packages) { throw 'Pack.ps1 produced no .nupkg in artifacts.' }
+          foreach ($p in $packages) {
+            dotnet nuget push $p.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { throw "Push failed for $($p.Name)" }
+          }
       - name: GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
