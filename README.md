@@ -2,7 +2,7 @@
 
 An XrmToolBox tool for importing linked Excel and CSV files into Microsoft Dataverse without creating duplicates, for browsing and downloading any table with its files, and for copying data between environments. .NET Framework 4.8.
 
-![Check shows every create and update before anything is written](docs/images/check-before-after.png)
+![Check shows every create and update before anything is written](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/check-before-after.png)
 
 ## Install
 
@@ -16,11 +16,11 @@ Try every new project on a sandbox first.
 
 | | |
 |---|---|
-| ![Field mapping](docs/images/mapping.png) | ![Check](docs/images/check.png) |
+| ![Field mapping](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/mapping.png) | ![Check](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/check.png) |
 | Field mapping: searchable fields, combined columns, fixed values, alternate keys | Check: new records, updates and problems, with the order of writes |
-| ![Manual edits](docs/images/manual-edits.png) | ![Browse records](docs/images/browse.png) |
+| ![Manual edits](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/manual-edits.png) | ![Browse records](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/browse.png) |
 | Values edited by hand stay in the project | Browse any table with the files attached to each record |
-| ![Run](docs/images/run.png) | ![Copy environment](docs/images/copy-environment.png) |
+| ![Run](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/run.png) | ![Copy environment](https://raw.githubusercontent.com/samsiddiquiz/DataverseMigrationStudio/main/docs/images/copy-environment.png) |
 | Run: 12,451 changes, batched and retried | Copy environment: one package that keeps record IDs |
 
 ## Import
@@ -103,7 +103,7 @@ The runner writes nothing if Check finds a problem (exit code 2), returns 3 if s
 - Check cannot predict plug-ins, flows, business rules, permissions or duplicate rules on the server.
 - Batches that went through stay written when a later one fails. Use **Continue where it stopped**, or **Undo last run**.
 - Undo covers the last run of this session only. It does not remove notes, files or N:N links.
-- Files in SharePoint document locations are not listed or imported.
+- Files in SharePoint are listed in Browse records and open in the browser, but they are not downloaded or imported.
 - Deletes and status changes through dedicated messages are not supported.
 
 ## Build, test and release
@@ -121,7 +121,7 @@ The checks cover the file reader, the Excel writer, formulas and translations, t
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/samsiddiquiz/DataverseMigrationStudio/blob/main/LICENSE).
 
 ## Feedback
 
